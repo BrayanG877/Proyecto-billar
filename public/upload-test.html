@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Prueba Subida Foto Perfil</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    fieldset { max-width: 420px; }
+    label { display:block; margin-top:12px; }
+    input[type=email], input[type=password], select { width:100%; padding:6px; }
+    .result { margin-top:20px; white-space:pre-wrap; font-size:13px; background:#f5f5f5; padding:10px; border:1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>Test /api/register (multipart)</h1>
+  <p>Usa este formulario para probar subida de imagen directamente al backend sin Angular.</p>
+  <form id="registerForm" enctype="multipart/form-data">
+    <fieldset>
+      <label>Correo:
+        <input type="email" name="email" required />
+      </label>
+      <label>Contraseña:
+        <input type="password" name="password" required />
+      </label>
+      <label>Rol:
+        <select name="role" required>
+          <option value="user" selected>user</option>
+          <option value="admin">admin</option>
+        </select>
+      </label>
+      <label>Clave admin (solo si rol=admin):
+        <input type="password" name="adminPassword" placeholder="ADMIN_KEY" />
+      </label>
+      <label>Foto de perfil:
+        <input type="file" name="photo" accept="image/png,image/jpeg,image/webp" />
+      </label>
+      <button type="submit">Registrar</button>
+    </fieldset>
+  </form>
+
+  <div class="result" id="resultBox">Resultado aparecerá aquí...</div>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    const resultBox = document.getElementById('resultBox');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      resultBox.textContent = 'Enviando...';
+      const fd = new FormData(form);
+      const email = fd.get('email');
+      // Normalizar email como hace backend
+      if (email && typeof email === 'string') fd.set('email', email.trim().toLowerCase());
+      try {
+        const resp = await fetch('/api/register', { method: 'POST', body: fd });
+        const data = await resp.json();
+        resultBox.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        resultBox.textContent = 'Error: ' + err;
+      }
+    });
+  </script>
+</body>
+</html>

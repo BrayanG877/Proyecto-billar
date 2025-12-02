@@ -1,0 +1,8 @@
+<div id="snow">
+	<div class="snowflake"
+		 *ngFor="let f of flakes"
+		 [attr.style]="'--size:' + f.size + ';' + '--left-ini:' + f.leftIni + ';' + '--left-end:' + f.leftEnd + ';' + 'left:' + f.left + ';' + 'animation:' + f.animation + ';' + 'animation-delay:' + f.delay + ';'">
+	</div>
+</div>
+<router-outlet></router-outlet>
+

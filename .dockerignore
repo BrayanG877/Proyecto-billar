@@ -1,0 +1,22 @@
+# Ignorar dependencias locales y artefactos redundantes para la etapa build 
+node_modules
+npm-debug.log
+
+# Builds locales 
+dist
+dist-server
+out-tsc
+
+# Archivos y metadatos VCS
+.git
+.gitignore
+
+# Entornos / secretos locales
+.env
+*.env
+
+# Otros
+*.zip
+server.log
+
+
