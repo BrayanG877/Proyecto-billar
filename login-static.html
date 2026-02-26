@@ -5,46 +5,33 @@
   <title>Vista Estática Login / Registro</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <style>
-    html, body { padding:0; margin:0; width:100vw; height:100vh; overflow:hidden; }
-    body { font-family:system-ui,Arial,sans-serif; color:#ffffff; background: linear-gradient(#123, #111); position:relative; }
-    /* Fondo con nieve */
-    .snowflake { --size: 1vw; width: var(--size); height: var(--size); background: white; border-radius: 50%; position: absolute; top: -5vh; opacity: .9; }
-    @keyframes snowfall { 0% { transform: translate3d(var(--left-ini), 0, 0); } 100% { transform: translate3d(var(--left-end), 110vh, 0); } }
-    .snowflake:nth-child(6n) { filter: blur(1px); }
-    /* Contenido */
-    .layout-center { position:relative; z-index:1; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:2rem; padding:2rem 1rem; min-height:100vh; }
-    .card { width:340px; max-width:100%; background:#18181b; border:1px solid #2a2a2e; border-radius:22px; padding:1.25rem 1.4rem; box-shadow:0 6px 18px rgba(0,0,0,.55); }
-    #heading { text-align:center; margin:1.5em 0 .9em; font-size:1.25em; font-weight:600; }
-    .field { display:flex; align-items:center; gap:.55em; padding:.65em .75em; background:#121214; border-radius:28px; box-shadow:inset 2px 5px 10px #050505; }
-    .input-field { flex:1; background:none; border:none; outline:none; color:#d3d3d3; font-size:.9rem; }
-    .row-buttons { margin-top:1.25em; display:flex; gap:.6em; }
-    .button1,.button2 { flex:1; background:#1f1f22; color:#fff; font-weight:600; border:none; padding:.65em 1.1em; border-radius:30px; cursor:pointer; transition:.15s; }
-    .button1:hover,.button2:hover { background:#000; }
-    .users-card { width:100%; max-width:720px; background:#171717; border-radius:16px; padding:16px 20px; margin:20px auto; color:#fff; border:1px solid rgba(255,255,255,.08); box-shadow:0 6px 14px rgba(0,0,0,.45); }
-    .users-title { margin:0 0 12px; font-weight:800; font-size:1.15rem; }
-    .users-empty { padding:10px 8px; color:#cfcfcf; text-align:center; }
-    /* Botón YouTube */
-    /* Eliminado botón YouTube */
+    /* Plain preview: remove backgrounds and visual styles */
+    html, body { padding:0; margin:0; }
+    .container { padding: 1rem; }
   </style>
 </head>
 <body>
-  <!-- Contenedor para los copos de nieve -->
-  <div id="snow"></div>
-  
-  <div class="layout-center">
-    <div class="card">
-      <p id="heading">Iniciar sesión</p>
-      <div class="field"><input class="input-field" placeholder="Correo" /></div>
-      <div class="field"><input class="input-field" placeholder="Contraseña" type="password" /></div>
-      <div class="row-buttons">
-        <button class="button1">Entrar</button>
-        <button class="button2">Registrarse</button>
-      </div>
+  <div class="container">
+    <h2>Iniciar sesión</h2>
+    <div>
+      <label>Código del programa <input placeholder="wil123" type="password" /></label>
     </div>
-    <div class="users-card">
-      <h2 class="users-title">Usuarios registrados</h2>
-      <div class="users-empty">No hay usuarios registrados.</div>
+    <div>
+      <label>Correo <input type="email" /></label>
     </div>
+    <div>
+      <label>Contraseña <input type="password" /></label>
+    </div>
+    <div>
+      <button type="button">Entrar</button>
+      <button type="button">Registrarse</button>
+    </div>
+    <div>Mensaje de ejemplo</div>
+  </div>
+  <div>
+    <h2>Usuarios registrados</h2>
+    <div>No hay usuarios registrados.</div>
+  </div>
   </div>
   <script>
     // Generar 50 copos con propiedades aleatorias (equivalente al SCSS @for/random)
@@ -70,43 +57,6 @@
       }
     })();
   </script>
-</body>
-</html>
-					<div class="field">
-						<svg viewBox="0 0 16 16" fill="currentColor" height="16" width="16" class="input-icon"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path></svg>
-						<input type="password" class="input-field" placeholder="Contraseña" required />
-					</div>
-					<div class="field">
-						<select class="input-field" id="roleSelect" required>
-							<option value="user">Usuario</option>
-							<option value="admin">Administrador</option>
-						</select>
-					</div>
-					<div class="field" id="adminKeyField" style="display:none;">
-						<input type="password" class="input-field" placeholder="Clave admin" />
-					</div>
-						<div class="field">
-							<input type="file" accept="image/png,image/jpeg,image/webp" class="input-field" />
-						</div>
-					<div class="row-buttons">
-						<button class="button1" type="submit">Registrar</button>
-						<button class="button2" type="button" id="toLogin">Volver</button>
-					</div>
-					<div class="login-msg" id="registerMsg"></div>
-				</form>
-			</div>
-		</div>
-	</div>
-	<script>
-		const toRegister = document.getElementById('toRegister');
-		const toLogin = document.getElementById('toLogin');
-		const loginForm = document.getElementById('loginForm');
-		const registerForm = document.getElementById('registerForm');
-		const roleSelect = document.getElementById('roleSelect');
-		const adminKeyField = document.getElementById('adminKeyField');
-		toRegister.addEventListener('click', () => { loginForm.style.display='none'; registerForm.style.display='flex'; });
-		toLogin.addEventListener('click', () => { registerForm.style.display='none'; loginForm.style.display='flex'; });
-		roleSelect.addEventListener('change', () => { adminKeyField.style.display = roleSelect.value === 'admin' ? 'flex' : 'none'; });
-	</script>
+  <!-- No scripts: plain preview -->
 </body>
 </html>

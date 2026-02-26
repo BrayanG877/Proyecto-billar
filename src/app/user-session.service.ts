@@ -7,9 +7,15 @@ export interface SessionUser {
   profileImageUrl?: string | null;
 }
 
+export interface SessionStore {
+  id: number;
+  name: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class UserSessionService {
   private currentUser: SessionUser | null = null;
+  private currentStore: SessionStore | null = null;
 
   setUser(user: SessionUser) {
     if (user) {
@@ -23,5 +29,13 @@ export class UserSessionService {
   getUser(): SessionUser | null { return this.currentUser; }
 
   clearUser() { this.currentUser = null; }
+
+  setStore(store: SessionStore) {
+    this.currentStore = store;
+  }
+
+  getStore(): SessionStore | null { return this.currentStore; }
+
+  clearStore() { this.currentStore = null; }
 }
 

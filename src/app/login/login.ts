@@ -17,6 +17,7 @@ import { UserRole } from '../user.model';
 export class LoginComponent {
   email: string = '';
   password: string = '';
+  programCode: string = '';
   loggedUser: SessionUser | null = null;
 
   regEmail: string = '';
@@ -42,6 +43,16 @@ export class LoginComponent {
   }
 
   onLogin(): void {
+    if (!this.programCode) {
+      this.message = 'Introduce el código de tu programa.';
+      this.clearMessageAfter(5000);
+      return;
+    }
+    if (this.programCode !== 'wil123') {
+      this.message = 'Código incorrecto. Usa "wil123" por ahora.';
+      this.clearMessageAfter(5000);
+      return;
+    }
     this.userService.login(this.email, this.password).subscribe({
       next: (resp) => {
         console.log('[LOGIN][RESP]', resp);
@@ -53,9 +64,8 @@ export class LoginComponent {
           this.session.setUser(user);
           try { localStorage.setItem('sessionUser', JSON.stringify(user)); } catch {}
           
-          // Navegación basada en rol
-          const target = this.loggedUser.role === 'admin' ? '/admin' : '/perfil';
-          setTimeout(() => { this.router.navigate([target]); }, 800);
+          // Navegación hacia dashboard Tailwind tras login
+            setTimeout(() => { this.router.navigate(['/dashboard']); }, 600);
           this.clearMessageAfter(6000);
         } else if (resp && resp.message) {
           this.message = resp.message;

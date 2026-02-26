@@ -1,79 +1,125 @@
-<!-- Fondo de video global en app.html, no duplicar aquí -->
-<div class="layout-auth layout-center">
-  <div class="card auth-card">
-    <div class="card2">
-      <!-- formulario de inicio de sesion -->
-      <form class="form" *ngIf="!showRegister" (ngSubmit)="onLogin()" #loginForm="ngForm" autocomplete="off">
-        <p id="heading">Iniciar sesión</p>
-        <div class="field">
-          <svg viewBox="0 0 16 16" fill="currentColor" height="16" width="16" class="input-icon"><path d="M13.106 7.222c0-2.967-2.249-5.032-5.482-5.032-3.35 0-5.646 2.318-5.646 5.702 0 3.493 2.235 5.708 5.762 5.708.862 0 1.689-.123 2.304-.335v-.862c-.43.199-1.354.328-2.29.328-2.926 0-4.813-1.88-4.813-4.798 0-2.844 1.921-4.881 4.594-4.881 2.735 0 4.608 1.688 4.608 4.156 0 1.682-.554 2.769-1.416 2.769-.492 0-.772-.28-.772-.76V5.206H8.923v.834h-.11c-.266-.595-.881-.964-1.6-.964-1.4 0-2.378 1.162-2.378 2.823 0 1.737.957 2.906 2.379 2.906.8 0 1.415-.39 1.709-1.087h.11c.081.67.703 1.148 1.503 1.148 1.572 0 2.57-1.415 2.57-3.643zm-7.177.704c0-1.197.54-1.907 1.456-1.907.93 0 1.524.738 1.524 1.907S8.308 9.84 7.371 9.84c-.895 0-1.442-.725-1.442-1.914z"></path></svg>
-          <input type="email" name="email" [(ngModel)]="email" class="input-field" placeholder="Correo" required autocomplete="email" />
-        </div>
-        <div class="field">
-          <svg viewBox="0 0 16 16" fill="currentColor" height="16" width="16" class="input-icon"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path></svg>
-          <input type="password" name="password" [(ngModel)]="password" class="input-field" placeholder="Contraseña" required autocomplete="current-password" />
-        </div>
-        <div class="btn row-buttons">
-          <button class="button1" type="submit" [disabled]="!loginForm.form.valid">Iniciar sesión</button>
-          <button class="button2" type="button" (click)="toggleRegister()">Registrarse</button>
-        </div>
-        <div *ngIf="message && !showUsersList" class="login-msg">{{ message }}</div>
-      </form>
-
-      <!-- formulario de registro -->
-      <form class="form" *ngIf="showRegister" (ngSubmit)="onRegister()" #registerForm="ngForm" autocomplete="off">
-        <p id="heading">Registro</p>
-        <div class="field">
-          <svg viewBox="0 0 16 16" fill="currentColor" height="16" width="16" class="input-icon"><path d="M13.106 7.222c0-2.967-2.249-5.032-5.482-5.032-3.35 0-5.646 2.318-5.646 5.702 0 3.493 2.235 5.708 5.762 5.708.862 0 1.689-.123 2.304-.335v-.862c-.43.199-1.354.328-2.29.328-2.926 0-4.813-1.88-4.813-4.798 0-2.844 1.921-4.881 4.594-4.881 2.735 0 4.608 1.688 4.608 4.156 0 1.682-.554 2.769-1.416 2.769-.492 0-.772-.28-.772-.76V5.206H8.923v.834h-.11c-.266-.595-.881-.964-1.6-.964-1.4 0-2.378 1.162-2.378 2.823 0 1.737.957 2.906 2.379 2.906.8 0 1.415-.39 1.709-1.087h.11c.081.67.703 1.148 1.503 1.148 1.572 0 2.57-1.415 2.57-3.643zm-7.177.704c0-1.197.54-1.907 1.456-1.907.93 0 1.524.738 1.524 1.907S8.308 9.84 7.371 9.84c-.895 0-1.442-.725-1.442-1.914z"></path></svg>
-          <input type="email" name="regEmail" [(ngModel)]="regEmail" class="input-field" placeholder="Correo" required autocomplete="email" />
-        </div>
-        <div class="field">
-          <svg viewBox="0 0 16 16" fill="currentColor" height="16" width="16" class="input-icon"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path></svg>
-          <input type="password" name="regPassword" [(ngModel)]="regPassword" class="input-field" placeholder="Contraseña" required autocomplete="new-password" />
-        </div>
-        <div class="field">
-          <select name="regRole" [(ngModel)]="regRole" (change)="onRoleChange()" class="input-field" required>
-            <option value="user">Usuario</option>
-            <option value="admin">Administrador</option>
-          </select>
-        </div>
-        <div class="field" *ngIf="showAdminPassword">
-          <input type="password" name="adminPassword" [(ngModel)]="regAdminPassword" class="input-field" placeholder="Clave admin" autocomplete="one-time-code" />
-        </div>
-        <div class="field">
-          <input type="file" accept="image/png,image/jpeg,image/webp" (change)="onFileSelected($event)" class="input-field" />
-        </div>
-        <div class="btn row-buttons">
-          <button class="button1" type="submit" [disabled]="!registerForm.form.valid">Registrar</button>
-          <button class="button2" type="button" (click)="toggleRegister()">Volver</button>
-        </div>
-        <div *ngIf="message && !showUsersList" class="login-msg">{{ message }}</div>
-      </form>
+<!-- Sign In (tal cual theme) -->
+<section *ngIf="!showRegister" class="m-8 flex gap-4">
+  <div class="w-full lg:w-3/5 mt-24">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold mb-4 text-black">Sign In</h2>
+      <p class="text-lg font-normal text-black">Enter your email and password to Sign In.</p>
     </div>
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm" autocomplete="off" class="mt-8 mb-2 mx-auto w-80 max-w-screen-lg lg:w-1/2">
+      <div class="mb-1 flex flex-col gap-6">
+        <label for="programCode" class="-mb-3 text-sm font-medium text-black">Program code</label>
+        <input id="programCode" type="password" name="programCode" [(ngModel)]="programCode" required placeholder="wil123" class="w-full rounded-lg border border-black bg-white text-black px-3 py-2 placeholder-white focus:outline-none focus:border-black" />
+        <label for="email" class="-mb-3 text-sm font-medium text-black">Your email</label>
+        <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder="name@mail.com" class="w-full rounded-lg border border-black bg-white text-black px-3 py-2 placeholder-white focus:outline-none focus:border-black" />
+        <label for="password" class="-mb-3 text-sm font-medium text-black">Password</label>
+        <input id="password" type="password" name="password" [(ngModel)]="password" required placeholder="********" class="w-full rounded-lg border border-black bg-white text-black px-3 py-2 placeholder-white focus:outline-none focus:border-black" />
+      </div>
+      <label class="mt-2 inline-flex items-center gap-2 text-sm text-black">
+        <input type="checkbox" class="rounded" /> I agree the
+        <a href="#" class="text-black underline">Terms and Conditions</a>
+      </label>
+      <button type="submit" [disabled]="!programCode || !email || !password" class="mt-6 w-full inline-flex items-center justify-center rounded-lg bg-gray-900 hover:bg-gray-800 text-white font-semibold px-4 py-2 transition disabled:opacity-50 disabled:cursor-not-allowed">Sign In</button>
+      <div class="flex items-center justify-between gap-2 mt-6">
+        <label class="inline-flex items-center gap-2 text-sm text-black">
+          <input type="checkbox" class="rounded" /> Subscribe me to newsletter
+        </label>
+        <a href="#" class="text-sm font-medium text-black">Forgot Password</a>
+      </div>
+      <div class="space-y-4 mt-8">
+        <button type="button" class="w-full flex items-center gap-2 justify-center rounded-lg bg-white text-black shadow-md px-4 py-2">
+          <!-- Google icon -->
+          <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_1156_824)"><path d="M16.3442 8.18429C16.3442 7.64047 16.3001 7.09371 16.206 6.55872H8.66016V9.63937H12.9813C12.802 10.6329 12.2258 11.5119 11.3822 12.0704V14.0693H13.9602C15.4741 12.6759 16.3442 10.6182 16.3442 8.18429Z" fill="#4285F4"/><path d="M8.65974 16.0006C10.8174 16.0006 12.637 15.2922 13.9627 14.0693L11.3847 12.0704C10.6675 12.5584 9.7415 12.8347 8.66268 12.8347C6.5756 12.8347 4.80598 11.4266 4.17104 9.53357H1.51074V11.5942C2.86882 14.2956 5.63494 16.0006 8.65974 16.0006Z" fill="#34A853"/><path d="M4.16852 9.53356C3.83341 8.53999 3.83341 7.46411 4.16852 6.47054V4.40991H1.51116C0.376489 6.67043 0.376489 9.33367 1.51116 11.5942L4.16852 9.53356Z" fill="#FBBC04"/><path d="M8.65974 3.16644C9.80029 3.1488 10.9026 3.57798 11.7286 4.36578L14.0127 2.08174C12.5664 0.72367 10.6469 -0.0229773 8.65974 0.000539111C5.63494 0.000539111 2.86882 1.70548 1.51074 4.40987L4.1681 6.4705C4.8001 4.57449 6.57266 3.16644 8.65974 3.16644Z" fill="#EA4335"/></g><defs><clipPath id="clip0_1156_824"><rect width="16" height="16" fill="white" transform="translate(0.5)"/></clipPath></defs></svg>
+          <span>Sign in With Google</span>
+        </button>
+        <button type="button" class="w-full flex items-center gap-2 justify-center rounded-lg bg-white text-black shadow-md px-4 py-2">
+          <img src="/assets/img/twitter-logo.svg" height="24" width="24" alt="Twitter" />
+          <span>Sign in With Twitter</span>
+        </button>
+      </div>
+      <p class="text-center text-black font-medium mt-4 text-sm">Not registered?<a href="#" (click)="$event.preventDefault(); toggleRegister()" class="text-black ml-1">Create account</a></p>
+      <div *ngIf="message && !showUsersList" class="mt-3 text-sm text-red-600 dark:text-red-300">{{ message }}</div>
+    </form>
   </div>
-</div>
+  <div class="w-2/5 h-full hidden lg:block">
+    <img src="/assets/img/pattern.png" class="h-full w-full object-cover rounded-3xl" alt="pattern" />
+  </div>
+</section>
 
-<!-- Lista de usuarios (dark, negrita, sin animaciones) -->
-<div *ngIf="showUsersList" class="users-card">
-    <h2 class="users-title">Usuarios registrados</h2>
-    <table *ngIf="users.length > 0" class="users-table">
-      <thead>
+<!-- Sign Up (tal cual theme) -->
+<section *ngIf="showRegister" class="m-8 flex">
+  <div class="w-2/5 h-full hidden lg:block">
+    <img src="/assets/img/pattern.png" class="h-full w-full object-cover rounded-3xl" alt="pattern" />
+  </div>
+  <div class="w-full lg:w-3/5 flex flex-col items-center justify-center">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold mb-4 text-black">Join Us Today</h2>
+      <p class="text-lg font-normal text-black">Enter your email and password to register.</p>
+    </div>
+    <form (ngSubmit)="onRegister()" #registerForm="ngForm" autocomplete="off" class="mt-8 mb-2 mx-auto w-80 max-w-screen-lg lg:w-1/2">
+      <div class="mb-1 flex flex-col gap-6">
+        <label for="regEmail" class="-mb-3 text-sm font-medium text-black">Your email</label>
+        <input id="regEmail" type="email" name="regEmail" [(ngModel)]="regEmail" required placeholder="name@mail.com" class="w-full rounded-lg border border-black bg-white text-black px-3 py-2 placeholder-white focus:outline-none focus:border-black" />
+        <label for="regPassword" class="-mb-3 text-sm font-medium text-black">Password</label>
+        <input id="regPassword" type="password" name="regPassword" [(ngModel)]="regPassword" required placeholder="********" class="w-full rounded-lg border border-black bg-white text-black px-3 py-2 placeholder-white focus:outline-none focus:border-black" />
+        <!-- Campos adicionales del flujo original -->
+        <fieldset class="space-y-2">
+          <legend class="text-sm font-medium text-black">Rol</legend>
+          <div class="flex items-center gap-4">
+            <label class="inline-flex items-center gap-2 text-black"><input type="radio" name="regRole" [(ngModel)]="regRole" [value]="'user'" (change)="onRoleChange()" class="rounded-full" /> Usuario</label>
+            <label class="inline-flex items-center gap-2 text-black"><input type="radio" name="regRole" [(ngModel)]="regRole" [value]="'owner'" (change)="onRoleChange()" class="rounded-full" /> Propietario</label>
+            <label class="inline-flex items-center gap-2 text-black"><input type="radio" name="regRole" [(ngModel)]="regRole" [value]="'admin'" (change)="onRoleChange()" class="rounded-full" /> Admin</label>
+          </div>
+        </fieldset>
+        <div *ngIf="showAdminPassword">
+          <label for="regAdminPassword" class="-mb-3 text-sm font-medium text-black">Clave admin</label>
+          <input id="regAdminPassword" type="password" name="regAdminPassword" [(ngModel)]="regAdminPassword" class="w-full rounded-lg border border-black bg-white text-black px-3 py-2 placeholder-white focus:outline-none focus:border-black" />
+        </div>
+        <div>
+          <label for="photo" class="-mb-3 text-sm font-medium text-black">Foto</label>
+          <input id="photo" type="file" accept="image/png,image/jpeg,image/webp" (change)="onFileSelected($event)" class="block w-full text-sm file:mr-3 file:rounded-lg file:border file:border-black file:bg-white file:text-black file:px-3 file:py-2" />
+        </div>
+      </div>
+      <label class="mt-2 inline-flex items-center gap-2 text-sm text-black">
+        <input type="checkbox" class="rounded" /> I agree the
+        <a href="#" class="text-black underline">Terms and Conditions</a>
+      </label>
+      <button type="submit" class="mt-6 w-full inline-flex items-center justify-center rounded-lg bg-gray-900 hover:bg-gray-800 text-white font-semibold px-4 py-2">Register Now</button>
+      <div class="space-y-4 mt-8">
+        <button type="button" class="w-full flex items-center gap-2 justify-center rounded-lg bg-white text-black shadow-md px-4 py-2">
+          <!-- Google icon -->
+          <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_1156_824)"><path d="M16.3442 8.18429C16.3442 7.64047 16.3001 7.09371 16.206 6.55872H8.66016V9.63937H12.9813C12.802 10.6329 12.2258 11.5119 11.3822 12.0704V14.0693H13.9602C15.4741 12.6759 16.3442 10.6182 16.3442 8.18429Z" fill="#4285F4"/><path d="M8.65974 16.0006C10.8174 16.0006 12.637 15.2922 13.9627 14.0693L11.3847 12.0704C10.6675 12.5584 9.7415 12.8347 8.66268 12.8347C6.5756 12.8347 4.80598 11.4266 4.17104 9.53357H1.51074V11.5942C2.86882 14.2956 5.63494 16.0006 8.65974 16.0006Z" fill="#34A853"/><path d="M4.16852 9.53356C3.83341 8.53999 3.83341 7.46411 4.16852 6.47054V4.40991H1.51116C0.376489 6.67043 0.376489 9.33367 1.51116 11.5942L4.16852 9.53356Z" fill="#FBBC04"/><path d="M8.65974 3.16644C9.80029 3.1488 10.9026 3.57798 11.7286 4.36578L14.0127 2.08174C12.5664 0.72367 10.6469 -0.0229773 8.65974 0.000539111C5.63494 0.000539111 2.86882 1.70548 1.51074 4.40987L4.1681 6.4705C4.8001 4.57449 6.57266 3.16644 8.65974 3.16644Z" fill="#EA4335"/></g><defs><clipPath id="clip0_1156_824"><rect width="16" height="16" fill="white" transform="translate(0.5)"/></clipPath></defs></svg>
+          <span>Sign in With Google</span>
+        </button>
+        <button type="button" class="w-full flex items-center gap-2 justify-center rounded-lg bg-white text-black shadow-md px-4 py-2">
+          <img src="/assets/img/twitter-logo.svg" height="24" width="24" alt="Twitter" />
+          <span>Sign in With Twitter</span>
+        </button>
+      </div>
+      <p class="text-center text-black font-medium mt-4 text-sm">Already have an account?<a href="#" (click)="$event.preventDefault(); toggleRegister()" class="text-black ml-1">Sign in</a></p>
+      <div *ngIf="message && !showUsersList" class="mt-3 text-sm text-red-600 dark:text-red-300">{{ message }}</div>
+    </form>
+  </div>
+</section>
+
+<!-- Lista de usuarios (opcional, común a ambas) -->
+<div *ngIf="showUsersList" class="mt-8 mx-auto w-80 max-w-screen-lg lg:w-1/2">
+  <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm p-6">
+    <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">Usuarios registrados</h2>
+    <table *ngIf="users.length > 0" class="w-full text-sm">
+      <thead class="text-slate-600 dark:text-slate-300">
         <tr>
-          <th>Foto</th>
-          <th>Email</th>
-          <th>Rol</th>
+          <th class="text-left py-2">Email</th>
+          <th class="text-left py-2">Rol</th>
         </tr>
       </thead>
-      <tbody>
-        <tr *ngFor="let u of users">
-          <td>
-            <img [src]="u.photo || '/assets/default-profile.png'" alt="foto" width="44" height="44" />
-          </td>
-          <td>{{ u.email }}</td>
-          <td>{{ u.role }}</td>
+      <tbody class="text-slate-800 dark:text-slate-100">
+        <tr *ngFor="let u of users" class="border-t border-slate-100 dark:border-slate-700">
+          <td class="py-2">{{ u.email }}</td>
+          <td class="py-2">{{ u.role }}</td>
         </tr>
       </tbody>
     </table>
-    <div *ngIf="users.length === 0" class="users-empty">No hay usuarios registrados.</div>
-    <div *ngIf="message" class="users-msg">{{ message }}</div>
+    <div *ngIf="users.length === 0" class="text-slate-700 dark:text-slate-200">No hay usuarios registrados.</div>
+    <div *ngIf="message" class="mt-2 text-sm text-red-600 dark:text-red-300">{{ message }}</div>
   </div>
+</div>

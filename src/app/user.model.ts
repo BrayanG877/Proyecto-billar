@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'user';
+export type UserRole = 'admin' | 'user' | 'owner';
 
 export interface User {
   id: number;
@@ -6,4 +6,8 @@ export interface User {
   password: string;
   role: UserRole;
   profileImageUrl?: string;
+  // Nuevo: verificación de correo y preferencias de reporte
+  isEmailVerified?: boolean;
+  emailVerifiedAt?: string; // ISO string
+  reportPreference?: 'daily' | 'monthly' | 'none';
 }

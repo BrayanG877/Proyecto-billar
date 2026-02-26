@@ -12,90 +12,49 @@ type ListUser = { email: string; role: UserRole; profileImageUrl?: string; photo
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="layout-auth layout-center">
-      <!-- Card admin basada en la de perfil, con botones extra -->
-      <article class="card admin-card" *ngIf="currentUser as user">
-        <section class="card__hero">
-          <header class="card__hero-header">
-            <div class="card__job-icon">
-              <img [src]="user.profileImageUrl || '/assets/foto de perfil predeterminada.jpg'" alt="Foto de perfil" />
-            </div>
-            <!-- icono derecho eliminado -->
-          </header>
-          <p class="card__job-title">{{ user.email }}</p>
-        </section>
-
-        <footer class="card__footer">
-          <div class="card__job-summary">
-            <div class="card__job">Rol: {{ user.role }}</div>
+    <div class="min-h-screen w-full flex flex-col items-center px-4 py-8 bg-gray-50">
+      <article class="w-full max-w-md bg-white rounded-xl shadow border p-6" *ngIf="currentUser as user">
+        <div class="flex items-center gap-4">
+          <img class="w-16 h-16 rounded-full object-cover" [src]="user.profileImageUrl || '/assets/foto de perfil predeterminada.jpg'" alt="Foto de perfil" />
+          <div>
+            <p class="text-lg font-bold text-gray-900 break-words">{{ user.email }}</p>
+            <p class="text-sm text-gray-600">Rol: {{ user.role }}</p>
           </div>
-          <div class="view_save" style="gap:.5rem;">
-            <button class="btn-primary" (click)="loadUsers()">Ver todos los usuarios registrados</button>
-            <button class="btn-primary" (click)="goHome()">Regresar</button>
-          </div>
-        </footer>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <button class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800" (click)="loadUsers()">Ver todos los usuarios registrados</button>
+          <button class="inline-flex items-center px-4 py-2 rounded-lg bg-gray-100 text-gray-900 hover:bg-gray-200 border" (click)="goHome()">Regresar</button>
+        </div>
       </article>
 
-      <!-- Lista de usuarios (tabla negra, sin animaciones) -->
-      <div *ngIf="users.length > 0" class="users-card">
-        <h3 class="users-title">Usuarios registrados</h3>
-        <div class="users-scroll">
-        <table class="users-table">
-          <thead>
-            <tr>
-              <th>Foto</th>
-              <th>Email</th>
-              <th>Rol</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let u of users">
-              <td><img [src]="u.profileImageUrl || u.photo || '/assets/foto de perfil predeterminada.jpg'" alt="foto" class="users-avatar" /></td>
-              <td class="users-email">{{ u.email }}</td>
-              <td class="users-role">{{ u.role }}</td>
-            </tr>
-          </tbody>
-        </table>
+      <div *ngIf="users.length > 0" class="w-full max-w-3xl bg-gray-900 text-white rounded-xl p-5 mt-6 border shadow">
+        <h3 class="text-xl font-bold mb-3">Usuarios registrados</h3>
+        <div class="max-h-[60vh] overflow-y-auto rounded-lg border border-white/10">
+          <table class="min-w-full text-sm">
+            <thead class="sticky top-0 bg-gray-800">
+              <tr>
+                <th class="text-left p-3 border-b border-white/10">Foto</th>
+                <th class="text-left p-3 border-b border-white/10">Email</th>
+                <th class="text-left p-3 border-b border-white/10">Rol</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let u of users" class="odd:bg-gray-900 even:bg-gray-850">
+                <td class="p-3"><img [src]="u.profileImageUrl || u.photo || '/assets/foto de perfil predeterminada.jpg'" alt="foto" class="w-11 h-11 rounded-lg object-cover" /></td>
+                <td class="p-3 font-semibold text-gray-100">{{ u.email }}</td>
+                <td class="p-3 text-gray-300">{{ u.role }}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <div *ngIf="loading" style="margin:8px 0;">Cargando...</div>
-      <div *ngIf="error" style="color:#ffb4b4; font-weight:600; margin:8px 0;">{{ error }}</div>
-      <div *ngIf="!loading && users.length === 0 && !error" style="margin-top:10px;">No hay usuarios para mostrar.</div>
+      <div *ngIf="loading" class="mt-2">Cargando...</div>
+      <div *ngIf="error" class="mt-2 font-semibold text-red-300">{{ error }}</div>
+      <div *ngIf="!loading && users.length === 0 && !error" class="mt-3">No hay usuarios para mostrar.</div>
     </div>
   `,
-  styles: [`
-    .admin-card { margin:auto; width:min(420px, 100%); }
-    .card { margin:auto; background-color:#fefefe; border-radius:1rem; padding:0.5rem; color:#141417; }
-    .card__hero { background-color:#fef4e2; border-radius:0.5rem; border:1px solid rgb(240,229,212); padding:1.25rem; font-size:0.875rem; display:flex; flex-direction:column; justify-content:space-between; }
-    .card__hero-header { display:flex; justify-content:space-between; align-items:center; flex-direction:row; gap:1rem; font-weight:700; }
-    .card__job-icon { width:64px; height:64px; border-radius:50%; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center; }
-    .card__job-icon img { width:100%; height:100%; object-fit:cover; }
-    .card__job-title { line-height:1.3em; font-size:1.3rem; font-weight:800; margin:1rem 0 0; color:#141417; word-break:break-word; }
-    .card__footer { display:flex; justify-content:flex-start; align-items:start; flex-direction:column; padding:0.75rem 0.25rem; row-gap:1rem; font-weight:700; font-size:0.9rem; }
-    @media (min-width:340px){ .card__footer { flex-direction:row; align-items:center; justify-content:space-between; gap:1rem; } }
-    .card__job-summary { display:flex; justify-content:flex-start; align-items:center; gap:0.75rem; }
-    /* Botones usan clase global .btn-primary */
-
-    /* Lista usuarios: tabla negra sin animaciones */
-    .users-card { width:100%; max-width:720px; background:#171717; border-radius:16px; padding:16px 20px; margin:20px auto; color:#fff; border:1px solid rgba(255,255,255,.08); box-shadow:0 6px 14px rgba(0,0,0,.45); }
-    .users-title { margin:0 0 12px; font-weight:800; font-size:1.15rem; }
-    .users-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:.95rem; }
-    .users-table thead th { text-align:left; padding:10px 8px; border-bottom:1px solid rgba(255,255,255,.12); font-weight:700; color:#cfcfcf; }
-    .users-table tbody td { padding:10px 8px; border-bottom:1px solid rgba(255,255,255,.08); vertical-align:middle; }
-    .users-avatar { width:44px; height:44px; object-fit:cover; border-radius:8px; display:block; box-shadow:none; }
-    .users-email { font-weight:600; color:#f5f5f5; }
-    .users-role { color:#d0d0d0; opacity:.9; }
-    /* Desactivar animaciones y transformaciones para evitar "rayos" al hover */
-    .users-card, .users-table, .users-table * { transition:none !important; animation:none !important; transform:none !important; }
-    /* Contenedor scroll solo para listado grande */
-    .users-scroll { max-height:60vh; overflow-y:auto; overflow-x:hidden; border:1px solid rgba(255,255,255,.06); border-radius:12px; }
-    .users-scroll::-webkit-scrollbar { width:10px; }
-    .users-scroll::-webkit-scrollbar-track { background:#111; border-radius:10px; }
-    .users-scroll::-webkit-scrollbar-thumb { background:linear-gradient(#333,#222); border-radius:10px; border:2px solid #111; }
-    .users-scroll::-webkit-scrollbar-thumb:hover { background:linear-gradient(#444,#222); }
-    @media (max-width:640px){ .users-scroll { max-height:55vh; } }
-  `]
+  styles: []
 })
 export class AdminComponent implements OnInit {
   users: ListUser[] = [];

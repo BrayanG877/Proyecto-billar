@@ -1,0 +1,68 @@
+Analisis de uso de frontend (Tailwind vs no Tailwind)
+
+Alcance: Solo frontend Angular y estilos. No incluye backend, APIs, ni integración Azure.
+
+1) Rutas y componentes activos
+- src/app/app.routes.ts
+  - '/': LoginComponent (en uso; plantilla Tailwind)
+  - '/dashboard': DashboardComponent (en uso; Tailwind puro)
+  - '/store-login': StoreLoginComponent (en uso; estilos mixtos, revisar)
+  - 'home' → redirect a 'dashboard' (HomeComponent no se usa como página)
+  - '/owner': OwnerDashboardComponent (en uso; usa clases personalizadas)
+  - '/owner/settings': OwnerSettingsComponent (en uso; usa clases personalizadas)
+  - '/cashier': CashierComponent (en uso; requiere tienda; usa clases personalizadas)
+  - '/supervisor': SupervisorComponent (en uso; revisar estilos)
+  - '/admin': AdminComponent (en uso; revisar estilos)
+  - '/perfil': UserProfileComponent (en uso; revisar estilos)
+  - '/features': FeaturesComponent (en uso; revisar estilos)
+
+2) Archivos con diseño Tailwind (conforme al objetivo)
+- src/app/login/login.html, login.css → Tailwind (clases como text-black, rounded-lg, bg-white, etc.)
+- src/app/dashboard.component.ts (template inline) → Tailwind puro (sidebar/topbar/cards)
+- src/app/home.component.html → usa Tailwind en su HTML, pero la ruta 'home' redirige, por tanto no se muestra.
+
+3) Código usado que NO pertenece a Tailwind-theme (origen: estilos propios) y estado
+- src/styles.css
+  - .layout-auth, .layout-center → EN USO por OwnerDashboard, OwnerSettings y Cashier. No Tailwind. Sugerencia: reemplazar por flex/grid de Tailwind; luego eliminar.
+  - .app-card, .card-md, .card-lg → EN USO en OwnerDashboard, OwnerSettings, Cashier. No Tailwind. Sugerencia: migrar a contenedores Tailwind (bg-white, rounded-xl, shadow, p-6); luego eliminar.
+  - .btn-primary → EN USO en OwnerDashboard, OwnerSettings, Cashier. No Tailwind. Sugerencia: migrar a clases Tailwind (inline-flex, px-4, py-2, rounded-lg, bg-slate-900 hover:bg-slate-800 text-white); luego eliminar.
+  - .input-field → REFERENCIADA en OwnerSettings pero NO DEFINIDA en styles.css (origen desconocido). Sugerencia: sustituir por clases Tailwind en cada input y eliminar la referencia.
+  - .profile-card*, .role-badge, .profile-actions → Probablemente NO EN USO (Home usa Tailwind, y no se muestra). Sugerencia: eliminar tras confirmar que ningún componente hace referencia.
+  - .panel-accent* → Probablemente NO EN USO. Sugerencia: eliminar.
+  - #snow, .snowflake*, @keyframes snowfall → NO EN USO (efecto deshabilitado). Sugerencia: eliminar.
+  - .bg-video*, .bg-animated, @keyframes bgShift → NO EN USO (display:none y no referenciados). Sugerencia: eliminar.
+  - .button* (estilo animado) → NO EN USO en pantallas actuales. Sugerencia: eliminar.
+- src/app/owner-dashboard.component.ts (template inline)
+  - Usa 'layout-auth', 'app-card', 'btn-primary' y estilos inline → No Tailwind. Sugerencia: migrar a Tailwind.
+- src/app/owner-settings.component.ts (template inline)
+  - Usa 'layout-auth', 'app-card', 'btn-primary', 'input-field' → No Tailwind. Sugerencia: migrar a Tailwind.
+- src/app/cashier.component.ts (template inline)
+  - Usa 'layout-auth', 'app-card', 'btn-primary', 'input-field', estilos inline → No Tailwind. Sugerencia: migrar a Tailwind.
+- src/app/app.css
+  - Variables :root y comentarios; referenciado por App. No Tailwind. Sugerencia: puede eliminarse tras quitar 'styleUrl' en App si no se usan variables.
+
+4) Secciones/archivos NO utilizados actualmente (según rutas y exclusiones)
+- HomeComponent como página → no se usa (redirigido a 'dashboard').
+- src/app/users-list.ts → excluido en tsconfig.app.json (no se compila). Sugerencia: eliminar si no se planea reactivarlo.
+- Estilos decorativos en src/styles.css (snow, bg-video, button animado) → sin referencias.
+
+5) Qué partes puedes quitar ahora (sin tocar backend/azure)
+- Removibles inmediatos (bajo riesgo):
+  - src/styles.css: bloques '#snow', '.snowflake*', '@keyframes snowfall'.
+  - src/styles.css: bloques '.bg-video*', '.bg-animated', '@keyframes bgShift'.
+  - src/styles.css: bloques '.button*' (animado) si ningún componente los usa.
+  - Referencias 'input-field' en templates (OwnerSettings, Cashier) al sustituir por clases Tailwind estándar.
+- Removibles tras migración a Tailwind (recomendado antes de borrar):
+  - src/styles.css: '.layout-auth', '.layout-center', '.app-card', '.card-md', '.card-lg', '.btn-primary'.
+  - Plantillas inline con estilos propios en OwnerDashboard, OwnerSettings, Cashier → migrar a Tailwind y luego eliminar clases personalizadas.
+- Removibles si decides no usar Home clásico:
+  - src/app/home.component.* y su import/route (ajustar 'app.routes.ts' para quitar import y ruta si ya redirige).
+  - src/app/app.css (si no se usan las variables :root y se elimina 'styleUrl' del componente App).
+
+6) Partes de código en uso y que no son Tailwind-theme (pero NO eliminar todavía)
+- Rutas y componentes que dependen de clases personalizadas: OwnerDashboard, OwnerSettings, Cashier.
+- Cualquier uso de '.layout-*', '.app-card', '.btn-primary' hasta que sus vistas sean migradas a Tailwind.
+
+Notas
+- Tailwind-theme (submódulo en src/tailwind-theme/) provee utilidades y diseño base. El dashboard y login ya están alineados. El siguiente paso es migrar Owner/Cashier/Supervisor/Admin/Perfil a layout Tailwind (sidebar/topbar, cards, inputs). 
+- Este análisis NO incluye archivos de backend ni integración Azure por tu solicitud.

@@ -1,9 +1,0 @@
-/* Fondo animado eliminado por solicitud del usuario. */
-/* Conservamos variables de acento por si las usan otros componentes. */
-:root {
-  --accent1: rgba(255, 140, 0, 0.95);
-  --accent2: rgba(255, 94, 0, 0.85);
-  --accent3: rgba(255, 166, 0, 0.65);
-}
-
-/* No sobreescribimos body; se usa el fondo oscuro definido en styles.css */

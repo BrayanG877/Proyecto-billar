@@ -1,0 +1,3 @@
+[submodule "src/tailwind-theme"]
+	path = src/tailwind-theme
+	url = https://github.com/BrayanG877/material-tailwind-dashboard-react

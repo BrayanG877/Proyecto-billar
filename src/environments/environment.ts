@@ -1,3 +1,4 @@
 export const environment = {
-  apiBaseUrl: (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000')
+  // Usar backend desplegado en Azure para vistas locales
+  apiBaseUrl: 'https://mini-banco77.azurewebsites.net'
 };
